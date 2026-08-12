@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spatial Endometriosis — Andamento do Projeto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --slide:#16121F;
+  --ink:#221C36;
+  --hema:#8676C4;
+  --hema-dim:#6B5CA0;
+  --eosin:#E8927C;
+  --pass:#7FBF9E;
+  --amber:#D9A85C;
+  --blocked:#C9524A;
+  --paper:#F1ECE4;
+  --paper-dim:#B7AFC7;
+  --line:rgba(241,236,228,0.14);
+  --line-soft:rgba(241,236,228,0.07);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--slide);
+  color:var(--paper);
+  font-family:'IBM Plex Sans', sans-serif;
+  min-height:100vh;
+}
+
+.page{max-width:900px;margin:0 auto;padding:52px 22px 100px;}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+  font-size:11px;color:var(--hema);margin-bottom:12px;
+}
+h1{
+  font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:600;
+  font-size:clamp(2rem,5.5vw,3.2rem);margin:0 0 6px;color:var(--paper);letter-spacing:-.01em;
+}
+.subtitle{font-size:14.5px;color:var(--paper-dim);margin-bottom:6px;}
+.subtitle b{color:var(--paper);font-weight:500;}
+.updated-note{
+  font-size:12px;color:var(--hema);margin-bottom:28px;font-family:'IBM Plex Mono',monospace;
+}
+.view-only-note{
+  font-size:12px;color:var(--paper-dim);margin-bottom:28px;font-family:'IBM Plex Mono',monospace;
+}
+
+.overall{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:22px 24px 20px;}
+.overall-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap;}
+.overall-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim);}
+.overall-pct{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--paper);}
+.overall-stats{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:2px;}
+.stat-num{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--paper);}
+.stat-label{font-size:11.5px;color:var(--paper-dim);}
+
+.graticule{position:relative;height:30px;border-radius:3px;background:var(--slide);border:1px solid var(--line);overflow:hidden;}
+.graticule .fill{position:absolute;top:0;left:0;bottom:0;background:linear-gradient(90deg,var(--hema),var(--eosin));transition:width .35s ease;}
+.graticule.complete .fill{background:linear-gradient(90deg,var(--pass),var(--pass));}
+.graticule .tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line-soft);}
+.graticule .tick.major{background:rgba(22,18,31,0.35);width:1px;}
+.graticule .marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--paper);box-shadow:0 0 5px rgba(241,236,228,.55);}
+
+.chart-card{margin-top:18px;}
+.chart-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:8px;}
+.chart-empty{font-size:12.5px;color:var(--paper-dim);padding:20px 0;text-align:center;border:1px dashed var(--line);border-radius:6px;}
+
+.filter-bar{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:28px 0 4px;padding:14px 18px;background:var(--ink);border:1px solid var(--line);border-radius:8px;}
+.filter-bar label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-dim);display:flex;align-items:center;gap:8px;}
+.filter-bar select{font-family:'IBM Plex Sans';font-size:12.5px;color:var(--paper);background:var(--slide);border:1px solid var(--line);border-radius:5px;padding:5px 8px;cursor:pointer;}
+
+main{margin-top:36px;}
+.meta-card{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:26px 26px 20px;margin-bottom:22px;}
+.meta-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:18px;}
+.meta-head-left{flex:1;min-width:200px;display:flex;align-items:flex-start;gap:8px;}
+.btn-collapse{background:none;border:none;color:var(--paper-dim);font-size:14px;cursor:pointer;padding:2px 6px;flex-shrink:0;}
+.btn-collapse:hover{color:var(--paper);}
+.collapsed-hint{font-size:12px;color:var(--paper-dim);padding:6px 2px 2px;font-family:'IBM Plex Mono',monospace;}
+.meta-id{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--hema);margin-bottom:6px;display:block;}
+.meta-title{font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--paper);margin:0;}
+.meta-bar-col{width:220px;flex-shrink:0;}
+.meta-bar-row{display:flex;align-items:center;gap:12px;}
+.meta-pct{font-family:'IBM Plex Mono',monospace;font-size:15px;width:42px;text-align:right;}
+
+.obj-list{margin-top:4px;}
+.obj-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);flex-wrap:wrap;}
+.obj-title{flex:1;min-width:170px;font-size:14px;color:var(--paper);}
+.obj-title.is-done{color:var(--paper-dim);text-decoration:line-through;text-decoration-color:var(--pass);}
+
+.pill{font-family:'IBM Plex Mono',monospace;font-size:11px;border-radius:4px;padding:4px 7px;border:1px solid var(--line);background:var(--slide);color:var(--paper-dim);white-space:nowrap;}
+.pill.p-P1{color:var(--eosin);border-color:var(--eosin);}
+.pill.p-P2{color:var(--hema);border-color:var(--hema);}
+.pill.p-P3{color:var(--paper-dim);}
+.pill.t-Fast{color:var(--pass);border-color:var(--pass);}
+.pill.t-Medium{color:var(--amber);border-color:var(--amber);}
+.pill.t-Slow{color:var(--eosin);border-color:var(--eosin);}
+.pill.s-not_started{color:var(--paper-dim);border-color:var(--line);}
+.pill.s-in_progress{color:var(--hema);border-color:var(--hema);}
+.pill.s-blocked{color:var(--blocked);border-color:var(--blocked);}
+.pill.s-done{color:var(--pass);border-color:var(--pass);}
+
+.obj-deadline{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--paper-dim);white-space:nowrap;}
+.obj-deadline.overdue{color:var(--blocked);}
+.obj-pct-text{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-dim);width:36px;text-align:right;}
+.obj-notes{flex-basis:100%;font-size:12.5px;color:var(--paper-dim);font-style:italic;}
+
+.load-error{background:var(--ink);border:1px solid var(--blocked);border-radius:8px;padding:20px;color:var(--paper-dim);font-size:13.5px;line-height:1.6;}
+
+@media (max-width:640px){
+  .meta-bar-col{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Programa de Pós-graduação em Patologia Geral · UFMG</div>
+    <h1>Spatial Endometriosis</h1>
+    <div class="subtitle">Andamento do Projeto — <b>Emanuele</b></div>
+    <div class="updated-note" id="updatedNote"></div>
+    <div class="view-only-note">Página de acompanhamento — somente visualização</div>
+
+    <div class="overall">
+      <div class="overall-top">
+        <span class="overall-label">Progresso geral</span>
+        <span class="overall-pct" id="overallPct">0%</span>
+      </div>
+      <div class="graticule" id="overallBar"></div>
+      <div class="overall-stats">
+        <div class="stat"><span class="stat-num" id="statMetas">0/0</span><span class="stat-label">Metas concluídas</span></div>
+        <div class="stat"><span class="stat-num" id="statObjs">0/0</span><span class="stat-label">Objetivos concluídos</span></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-label">Progresso ao longo do tempo</div>
+      <div id="chartContainer"></div>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <label>Prioridade
+      <select id="filterPrioritySel">
+        <option value="">Todas</option>
+        <option value="P1">P1</option>
+        <option value="P2">P2</option>
+        <option value="P3">P3</option>
+      </select>
+    </label>
+    <label>Prazo
+      <select id="filterDeadlineSel">
+        <option value="">Todos</option>
+        <option value="overdue">Atrasados</option>
+        <option value="has">Com prazo definido</option>
+        <option value="none">Sem prazo</option>
+      </select>
+    </label>
+  </div>
+
+  <main id="metasContainer"></main>
+</div>
+
+<script>
+let data = null;
+let filterPriority = '';
+let filterDeadline = '';
+const collapsedSet = new Set();
+
+function effectivePct(obj){
+  if(obj.status === 'done') return 100;
+  if(obj.status === 'not_started') return 0;
+  return obj.pct || 0;
+}
+function metaPct(meta){
+  if(!meta.objectives.length) return 0;
+  const sum = meta.objectives.reduce((a,o)=>a+effectivePct(o),0);
+  return Math.round(sum / meta.objectives.length);
+}
+function overallPct(){
+  const allObjs = data.metas.flatMap(m=>m.objectives);
+  if(!allObjs.length) return 0;
+  const sum = allObjs.reduce((a,o)=>a+effectivePct(o),0);
+  return Math.round(sum / allObjs.length);
+}
+
+function buildGraticule(container, pct){
+  container.innerHTML = '';
+  container.classList.toggle('complete', pct >= 100);
+  const fill = document.createElement('div');
+  fill.className = 'fill';
+  fill.style.width = pct + '%';
+  container.appendChild(fill);
+  for(let i=0;i<=10;i++){
+    const t = document.createElement('div');
+    t.className = 'tick' + (i % 5 === 0 ? ' major' : '');
+    t.style.left = (i*10) + '%';
+    container.appendChild(t);
+  }
+  const marker = document.createElement('div');
+  marker.className = 'marker';
+  marker.style.left = 'calc(' + pct + '% - 1px)';
+  container.appendChild(marker);
+}
+
+function renderChart(){
+  const container = document.getElementById('chartContainer');
+  const hist = data.history || [];
+  if(hist.length < 2){
+    container.innerHTML = '<div class="chart-empty">O gráfico aparece conforme o histórico de progresso for preenchido em okr-data.json.</div>';
+    return;
+  }
+  const w=800,h=140,padL=30,padR=20,padT=16,padB=26;
+  const innerW=w-padL-padR, innerH=h-padT-padB, n=hist.length;
+  const points = hist.map((pt,i)=>{
+    const x = padL + (n===1?0:(i/(n-1))*innerW);
+    const y = padT + (1-pt.pct/100)*innerH;
+    return {x,y,pt};
+  });
+  const linePath = points.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+  const areaPath = linePath+' L'+points[points.length-1].x.toFixed(1)+','+(padT+innerH).toFixed(1)+' L'+points[0].x.toFixed(1)+','+(padT+innerH).toFixed(1)+' Z';
+  let dots='', labels='';
+  const labelStep = Math.max(1, Math.ceil(n/6));
+  points.forEach((p,i)=>{
+    dots += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2" fill="var(--eosin)" />';
+    if(i===0 || i===points.length-1 || i % labelStep === 0){
+      const d = new Date(p.pt.date+'T00:00:00');
+      const label = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+      labels += '<text x="'+p.x.toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="9" fill="var(--paper-dim)" font-family="IBM Plex Mono, monospace">'+label+'</text>';
+    }
+  });
+  container.innerHTML = '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:130px;">'
+    + '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+innerH)+'" stroke="var(--line)" stroke-width="1"/>'
+    + '<line x1="'+padL+'" y1="'+(padT+innerH)+'" x2="'+(w-padR)+'" y2="'+(padT+innerH)+'" stroke="var(--line)" stroke-width="1"/>'
+    + '<path d="'+areaPath+'" fill="var(--hema)" opacity="0.15" stroke="none"/>'
+    + '<path d="'+linePath+'" fill="none" stroke="var(--hema)" stroke-width="2"/>'
+    + dots + labels + '</svg>';
+}
+
+function objMatchesFilter(obj, todayStr){
+  if(filterPriority && obj.priority !== filterPriority) return false;
+  if(filterDeadline === 'has' && !obj.deadline) return false;
+  if(filterDeadline === 'none' && obj.deadline) return false;
+  if(filterDeadline === 'overdue'){
+    if(!obj.deadline) return false;
+    if(obj.deadline >= todayStr) return false;
+    if(obj.status === 'done') return false;
+  }
+  return true;
+}
+
+const STATUS_LABEL = {not_started:'Não iniciado', in_progress:'Em andamento', blocked:'Bloqueado', done:'Concluído'};
+
+function buildObjRow(obj, todayStr){
+  const row = document.createElement('div');
+  row.className = 'obj-row';
+
+  const statusPill = document.createElement('span');
+  statusPill.className = 'pill s-' + obj.status;
+  statusPill.textContent = STATUS_LABEL[obj.status] || obj.status;
+  row.appendChild(statusPill);
+
+  const title = document.createElement('span');
+  title.className = 'obj-title' + (obj.status === 'done' ? ' is-done' : '');
+  title.textContent = obj.title;
+  row.appendChild(title);
+
+  if(obj.priority){
+    const p = document.createElement('span');
+    p.className = 'pill p-' + obj.priority;
+    p.textContent = obj.priority;
+    row.appendChild(p);
+  }
+  if(obj.tempo){
+    const t = document.createElement('span');
+    t.className = 'pill t-' + obj.tempo;
+    t.textContent = obj.tempo;
+    row.appendChild(t);
+  }
+  if(obj.deadline){
+    const dl = document.createElement('span');
+    const overdue = obj.deadline < todayStr && obj.status !== 'done';
+    dl.className = 'obj-deadline' + (overdue ? ' overdue' : '');
+    const d = new Date(obj.deadline+'T00:00:00');
+    dl.textContent = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear() + (overdue ? ' (atrasado)' : '');
+    row.appendChild(dl);
+  }
+
+  const pctText = document.createElement('span');
+  pctText.className = 'obj-pct-text';
+  pctText.textContent = effectivePct(obj) + '%';
+  row.appendChild(pctText);
+
+  if(obj.notes){
+    const notes = document.createElement('span');
+    notes.className = 'obj-notes';
+    notes.textContent = obj.notes;
+    row.appendChild(notes);
+  }
+
+  return row;
+}
+
+function renderAll(){
+  const container = document.getElementById('metasContainer');
+  container.innerHTML = '';
+  const todayStr = new Date().toISOString().slice(0,10);
+  const filtersActive = filterPriority !== '' || filterDeadline !== '';
+
+  data.metas.forEach((meta, mi)=>{
+    const visibleObjs = meta.objectives.filter(o=>objMatchesFilter(o, todayStr));
+    if(filtersActive && visibleObjs.length === 0) return;
+
+    const card = document.createElement('div');
+    card.className = 'meta-card';
+
+    const head = document.createElement('div');
+    head.className = 'meta-head';
+
+    const left = document.createElement('div');
+    left.className = 'meta-head-left';
+
+    const collapseBtn = document.createElement('button');
+    collapseBtn.type = 'button';
+    collapseBtn.className = 'btn-collapse';
+    const isCollapsed = collapsedSet.has(mi);
+    collapseBtn.textContent = isCollapsed ? '▸' : '▾';
+    collapseBtn.addEventListener('click', ()=>{
+      if(collapsedSet.has(mi)) collapsedSet.delete(mi); else collapsedSet.add(mi);
+      renderAll();
+    });
+    left.appendChild(collapseBtn);
+
+    const leftText = document.createElement('div');
+    leftText.style.flex = '1';
+    const idTag = document.createElement('span');
+    idTag.className = 'meta-id';
+    idTag.textContent = 'META ' + String(mi+1).padStart(2,'0');
+    leftText.appendChild(idTag);
+    const titleEl = document.createElement('p');
+    titleEl.className = 'meta-title';
+    titleEl.textContent = meta.title;
+    leftText.appendChild(titleEl);
+    left.appendChild(leftText);
+
+    const barCol = document.createElement('div');
+    barCol.className = 'meta-bar-col';
+    const barRow = document.createElement('div');
+    barRow.className = 'meta-bar-row';
+    const bar = document.createElement('div');
+    bar.className = 'graticule';
+    const pctLabel = document.createElement('span');
+    pctLabel.className = 'meta-pct';
+    const p = metaPct(meta);
+    pctLabel.textContent = p + '%';
+    buildGraticule(bar, p);
+    barRow.appendChild(bar);
+    barRow.appendChild(pctLabel);
+    barCol.appendChild(barRow);
+
+    head.appendChild(left);
+    head.appendChild(barCol);
+    card.appendChild(head);
+
+    if(isCollapsed){
+      const hint = document.createElement('div');
+      hint.className = 'collapsed-hint';
+      hint.textContent = meta.objectives.length + ' objetivo(s) — recolhido';
+      card.appendChild(hint);
+    } else {
+      const objList = document.createElement('div');
+      objList.className = 'obj-list';
+      (filtersActive ? visibleObjs : meta.objectives).forEach(obj=>{
+        objList.appendChild(buildObjRow(obj, todayStr));
+      });
+      card.appendChild(objList);
+    }
+
+    container.appendChild(card);
+  });
+
+  const total = overallPct();
+  document.getElementById('overallPct').textContent = total + '%';
+  buildGraticule(document.getElementById('overallBar'), total);
+  const allObjs = data.metas.flatMap(m=>m.objectives);
+  const doneObjs = allObjs.filter(o=>o.status==='done').length;
+  const completeMetas = data.metas.filter(m=>m.objectives.length>0 && metaPct(m)===100).length;
+  document.getElementById('statMetas').textContent = completeMetas + '/' + data.metas.length;
+  document.getElementById('statObjs').textContent = doneObjs + '/' + allObjs.length;
+
+  const hist = data.history || [];
+  const updatedNote = document.getElementById('updatedNote');
+  if(hist.length){
+    const d = new Date(hist[hist.length-1].date+'T00:00:00');
+    updatedNote.textContent = '🔄 Atualizado em ' + String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  } else {
+    updatedNote.textContent = '';
+  }
+}
+
+document.getElementById('filterPrioritySel').addEventListener('change', e=>{ filterPriority = e.target.value; renderAll(); });
+document.getElementById('filterDeadlineSel').addEventListener('change', e=>{ filterDeadline = e.target.value; renderAll(); });
+
+(async function init(){
+  try{
+    const res = await fetch('okr-data.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('fetch failed: ' + res.status);
+    data = await res.json();
+    renderAll();
+    renderChart();
+  }catch(e){
+    document.getElementById('metasContainer').innerHTML =
+      '<div class="load-error">Não foi possível carregar okr-data.json.<br><br>' +
+      'Verifique se: (1) o arquivo okr-data.json está no mesmo repositório, na mesma pasta que este index.html; ' +
+      '(2) o conteúdo é um JSON válido (sem vírgula sobrando, todas as aspas fechadas).<br><br>' +
+      'Erro técnico: ' + e.message + '</div>';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "history": [],
+  "metas": [
+    {
+      "title": "Finalizar os primeiros módulos do curso de R",
+      "objectives": [
+        {"title": "Módulo 1", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Módulo 2", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
+      ]
+    },
+    {
+      "title": "Baixar os datasets selecionados no Mendeley",
+      "objectives": [
+        {"title": "Aprender a usar o bash / fasterq-dump", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Aprender a verificar qualidade", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Baixar todos os datasets", "priority": "P2", "tempo": "Slow", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Olhar a qualidade de todos os datasets", "priority": "P2", "tempo": "Slow", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
+      ]
+    },
+    {
+      "title": "Processar os datasets de spatial",
+      "objectives": [
+        {"title": "Aprender os pipelines", "priority": "", "tempo": "Slow", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Rodar tudo", "priority": "", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Importar para o R", "priority": "", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
+      ]
+    },
+    {
+      "title": "Preparar e integrar os dados de scRNA-seq e espaciais",
+      "objectives": [
+        {"title": "Harmonizar e corrigir batch effects entre datasets", "priority": "P1", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Fazer controle de qualidade dos dados integrados", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Anotar os tipos celulares", "priority": "P1", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Construir tabelas padronizadas de clusters/marcadores para comparação cross-disease", "priority": "P1", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
+      ]
+    },
+    {
+      "title": "Rodar análises downstream (comunicação celular, trajetória e vias)",
+      "objectives": [
+        {"title": "Análise de comunicação célula-célula (CellChat)", "priority": "P2", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Análise de trajetória (Monocle3)", "priority": "P2", "tempo": "Medium", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Enriquecimento de vias (clusterProfiler — KEGG/GO)", "priority": "P2", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
+      ]
+    }
+  ]
+}
