@@ -4,7 +4,7 @@
     {
       "title": "Finalizar os primeiros módulos do curso de R",
       "objectives": [
-        {"title": "Módulo 1", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""},
+        {"title": "Módulo 1", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "in_progress", "pct": 0, "notes": ""},
         {"title": "Módulo 2", "priority": "P1", "tempo": "Fast", "deadline": "", "status": "not_started", "pct": 0, "notes": ""}
       ]
     },
